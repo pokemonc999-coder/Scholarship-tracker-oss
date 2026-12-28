@@ -1,0 +1,607 @@
+:root {
+  color-scheme: light;
+  --bg: #f3eee6;
+  --bg-elev: #fffaf3;
+  --bg-soft: #efe6d8;
+  --ink: #1d1916;
+  --muted: #6d645c;
+  --line: #e0d5c6;
+  --accent: #1f6f68;
+  --accent-ink: #f4fffd;
+  --accent-soft: #d7eeeb;
+  --warn: #9a4d12;
+  --warn-soft: #f8e6d2;
+  --danger: #b42318;
+  --danger-soft: #f8d7d3;
+  --ok: #1f7a4d;
+  --ok-soft: #d9efe3;
+  --shadow: 0 16px 40px rgba(48, 36, 22, 0.08);
+  --radius: 18px;
+  --font: "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #141210;
+  --bg-elev: #1e1a17;
+  --bg-soft: #2a241f;
+  --ink: #f4eee7;
+  --muted: #b3a89d;
+  --line: #3a322c;
+  --accent: #4ec4ba;
+  --accent-ink: #082422;
+  --accent-soft: #1b3330;
+  --warn: #f0b27a;
+  --warn-soft: #3a2a1c;
+  --danger: #f0a8a0;
+  --danger-soft: #3a2220;
+  --ok: #8fd4ae;
+  --ok-soft: #1c3328;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background:
+    radial-gradient(circle at top left, rgba(31, 111, 104, 0.08), transparent 32%),
+    var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent);
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.app-header {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.brand-kicker,
+.muted,
+.page-heading p,
+.app-footer,
+.summary-card p,
+.essay-list-item span {
+  color: var(--muted);
+}
+
+.brand h1,
+.page-heading h2,
+.scholarship-card h3,
+.modal h2,
+.empty-state h3,
+.data-card h3 {
+  font-family: var(--serif);
+  margin: 0;
+}
+
+.brand-kicker,
+.page-heading p,
+.app-footer {
+  margin: 4px 0 0;
+}
+
+.app-nav {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.nav-link,
+.btn,
+.essay-list-item {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.nav-link {
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+.nav-link.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.page-heading,
+.scholarship-card-top,
+.progress-label,
+.modal-header,
+.modal-actions,
+.inline-add {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px;
+  align-items: center;
+}
+
+.page-heading {
+  margin-bottom: 20px;
+}
+
+.summary-grid,
+.stats-grid,
+.data-grid,
+.limit-grid,
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.summary-grid {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 18px;
+}
+
+.summary-card,
+.scholarship-card,
+.data-card,
+.essay-editor,
+.essay-list,
+.empty-state,
+.toolbar,
+.modal {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.summary-card,
+.data-card,
+.empty-state,
+.toolbar,
+.essay-editor,
+.essay-list {
+  padding: 18px;
+}
+
+.data-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.data-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.data-card .card-actions,
+.data-card .btn {
+  margin-top: auto;
+}
+
+.summary-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.6rem;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+label,
+.toolbar label,
+.essay-editor label,
+.scholarship-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+label.checkbox,
+.scholarship-form label.checkbox,
+.checklist-editor label.checkbox,
+.checklist-inline label.checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.scholarship-list {
+  display: grid;
+  gap: 16px;
+}
+
+.scholarship-card {
+  padding: 20px;
+}
+
+.amount {
+  font-size: 1.25rem;
+}
+
+.scholarship-meta,
+.chip-row,
+.deadline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.scholarship-meta {
+  justify-content: space-between;
+  margin: 14px 0;
+}
+
+.status-select {
+  min-width: 180px;
+}
+
+.chip,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  font-size: 0.82rem;
+}
+
+.chip.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.chip.warn,
+.badge.urgency-due-30 {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.badge.urgency-due-7 {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.badge.urgency-overdue,
+.chip.removable {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.chip.removable {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.notes {
+  margin: 12px 0;
+}
+
+.progress-block {
+  margin-top: 12px;
+}
+
+.progress-track {
+  height: 8px;
+  margin: 8px 0 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg-soft);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.limit-meter.over .progress-fill {
+  background: var(--danger);
+}
+
+.checklist-inline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 16px;
+  list-style: none;
+}
+
+.checkbox {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.checkbox input {
+  width: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn.secondary {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.btn.danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn.small {
+  padding: 6px 10px;
+}
+
+.danger-text {
+  color: var(--danger);
+}
+
+.essay-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+}
+
+.essay-list {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.essay-list-item {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.essay-list-item.active {
+  outline: 2px solid var(--accent);
+}
+
+.essay-editor,
+.tag-editor {
+  display: grid;
+  gap: 16px;
+}
+
+.essay-body {
+  min-height: 280px;
+}
+
+.inline-add .btn {
+  flex-shrink: 0;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.stats-grid div,
+.limit-meter {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.stats-grid span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.limit-grid,
+.data-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(20, 16, 12, 0.48);
+  z-index: 20;
+}
+
+.modal {
+  width: min(720px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 20px;
+}
+
+.confirm-modal {
+  width: min(460px, 100%);
+}
+
+.form-grid {
+  grid-template-columns: repeat(2, 1fr);
+  margin: 16px 0;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.checklist-editor {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-actions {
+  margin-top: 8px;
+}
+
+.tag-editor p {
+  margin: 0;
+}
+
+.checklist-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.form-error,
+.banner.error {
+  color: var(--danger);
+}
+
+.form-success {
+  color: var(--ok);
+}
+
+.banner {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--danger-soft);
+}
+
+.app-footer {
+  margin-top: 32px;
+}
+
+.empty-state {
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .app-header,
+  .summary-grid,
+  .toolbar,
+  .essay-layout,
+  .stats-grid,
+  .limit-grid,
+  .data-grid,
+  .form-grid,
+  .checklist-inline {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    justify-items: start;
+  }
+
+  .span-2 {
+    grid-column: auto;
+  }
+
+  .page-heading,
+  .scholarship-card-top,
+  .scholarship-meta,
+  .card-actions,
+  .modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
